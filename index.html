@@ -33,6 +33,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14p
 .wrap{max-width:760px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font-size:24px;color:var(--brand);margin:0;text-wrap:balance;letter-spacing:.01em}
 .sub{color:var(--muted);font-size:12px;margin:4px 0 14px}
+/* the way back to the Family HQ home page */
+.hq{display:inline-flex;align-items:center;gap:6px;min-height:34px;margin:0 0 12px;padding:0 13px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--brand);font-size:13px;font-weight:bold;text-decoration:none}
+.hq span{font-size:18px;line-height:1;margin-top:-2px}
+.hq:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 nav button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
 nav button[aria-selected="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
@@ -348,6 +352,7 @@ details li{margin:2px 0}
 
 </head><body>
 <div class="wrap">
+  <a class="hq" href="https://calvinproulx-ai.github.io/family-hq/"><span aria-hidden="true">‹</span>Family HQ</a>
   <h1 aria-label="Lily and Teddy"><span>L</span><span>i</span><span>l</span><span>y</span> <span>&amp;</span> <span>T</span><span>e</span><span>d</span><span>d</span><span>y</span></h1>
   <p class="sub">Daily checklist • tap ✓ if it went as planned, and only add details when something changed.</p>
   <nav role="tablist">
@@ -823,7 +828,7 @@ $("#reqOther").addEventListener("click",e=>{const b=e.target.closest("button[dat
   if(planDirty||reqDirty){$("#planStatus").textContent="Save first, then open the other week.";return;}
   wk=parse(b.dataset.gowk); renderPlan(); renderLists(); window.scrollTo({top:0,behavior:"smooth"});});
 // keep every phone on the newest version: if a newer page is published, reload (only when nothing is unsaved)
-const BUILD="2026-12-04a";
+const BUILD="2026-12-07a";
 async function checkForUpdate(){
   try{
     const t=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text());
